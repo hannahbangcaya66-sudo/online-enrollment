@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PASIG Elementary School - Student Enrollment System</title>
+  <link rel="stylesheet" href="CSS_enrol.css">
+</head>
+<body>
+  <header class="header">
+    <h1>PASIG ELEMENTARY SCHOOL</h1>
+    <p>Caruncho Ave, San Nicolas Pasig City</p>
+  </header>
+
+  <section class="form-container">
+    <h2>STUDENT ENROLLMENT FORM</h2>
+
+    <form id="enrollmentForm">
+      <h3>Learner Information</h3>
+      <div class="form-grid">
+        <input type="text" id="sname" placeholder="Surname" required>
+        <input type="text" id="fname" placeholder="First Name" required>
+        <input type="text" id="mname" placeholder="Middle Name"> 
+        <input type="text" id="exn" placeholder="Extension Name">
+      </div>
+
+      <div class="form-grid">
+        <input type="date" id="bdate" placeholder="Birthdate" required>
+        <input type="text" id="bplace" placeholder="Place of Birth">
+        <select id="sex" required>
+          <option value="">Sex</option>
+          <option>Male</option>
+          <option>Female</option>
+        </select>
+        <input type="number" id="age" placeholder="Age">
+        <select id="grade" required>
+          <option value="">Grade Level</option>
+          <option>Kindergarten</option>
+          <option>Grade 1</option>
+          <option>Grade 2</option>
+          <option>Grade 3</option>
+          <option>Grade 4</option>
+          <option>Grade 5</option>
+          <option>Grade 6</option>
+          <option>Special Education</option>
+        </select> 
+      </div>
+
+      <h3>Current Address</h3>
+      <div class="form-grid">
+        <input type="text" id="house" placeholder="House No./Street">
+        <input type="text" id="barangay" placeholder="Barangay">
+        <input type="text" id="municipality" placeholder="Municipality">
+        <input type="text" id="province" placeholder="Province">
+        <input type="text" id="zipcode" placeholder="ZIP Code">
+      </div>
+
+      <h3>Parent/Guardian Information</h3>
+      <div class="form-grid">
+        <input type="text" id="father" placeholder="Father's Full Name">
+        <input type="text" id="fatherContact" placeholder="Father's Contact#">
+        <input type="text" id="mother" placeholder="Mother's Maiden Name">
+        <input type="text" id="motherContact" placeholder="Mother's Contact#">
+        <input type="text" id="guardian" placeholder="Guardian's Name">
+        <input type="text" id="guardianContact" placeholder="Guardian's Contact #">
+      </div>
+
+      <h3>Requirements</h3>
+      <label for="photo">Formal Picture 2x2:</label>
+      <input type="file" id="photo" accept="image/*">
+      <label for="birthCert">Birth Certificate:</label>
+      <input type="file" id="birthCert" accept=".jpg,.jpeg,.png">
+
+
+      <div class="button-group">
+        <button type="button" class="back-btn" onclick="window.location.href='HOmepage.html'">BACK</button>
+        <button type="submit" class="submit-btn">SUBMIT</button>
+
+        <script>
+        (function(){
+          const form = document.getElementById('enrollmentForm');
+          form.addEventListener('submit', function(req){
+            req.preventDefault();
+            const requiredIds = 
+            [
+              'sname','fname','bdate','bplace','sex','age','grade',
+              'house','barangay','municipality','province','zipcode',
+              'father','fatherContact','mother','motherContact',
+              'guardian','guardianContact','photo','birthCert'
+            ];
+            const missing = [];
+            for (const id of requiredIds) {
+              const el = document.getElementById(id);
+              if (!el) continue;
+              if (el.type === 'file') {
+                if (!el.files || el.files.length === 0) missing.push(id);
+              } else if (el.tagName === 'SELECT') {
+                if (!el.value) missing.push(id);
+              } else {
+                if (!el.value || el.value.trim() === '') missing.push(id);
+              }
+            }
+            if (missing.length) {
+              alert('Please complete the required fields:\n' + missing.join('\n'));
+              const firstId = requiredIds.find(id => missing.includes(id));
+              if (firstId) document.getElementById(firstId).focus();
+              return;
+            }
+            window.location.href = 'rep.html';
+          });
+        })();
+        </script>
+      </div>
+    </form> 
+  </section>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <div class="login-box">
+    <div class="login-title">Admin Login</div>
+    <form action="#" method="post">
+      <label for="username">Username:</label>
+      <input type="text" id="username" name="username" required>
+
+      <label for="password">Password:</label>
+      <input type="password" id="password" name="password" required>
+
+      <button type="submit">Login</button>
+    </form>
+  </div>
+  <script>
+    
+    function login() {
+      const validUser = "admin";
+      const validPass = "12345";
+
+      const user = document.getElementById("username").value;
+      const pass = document.getElementById("password").value;
+      const unsucces = document.getElementById("unsucces");
+
+      if (user === validUser && pass === validPass) {
+        alert("Login successful!");
+    localStorage.setItem('adminUser', user);
+    localStorage.setItem('adminPin', pass);
+    window.location.href = '#'; /* waley pa*/
+    return false;
+      } else {
+        unsucces.textContent = "Invalid username or password.";
+        return false;}
+      }
+    </script>
+</body>
+</html>
